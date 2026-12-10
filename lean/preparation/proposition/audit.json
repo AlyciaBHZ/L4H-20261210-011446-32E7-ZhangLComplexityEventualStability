@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least permitted base is two. The first permitted multiple is the base itself. The conditions exclude n = 0 even though l divides zero.",
+      "clause": "base-and-domain",
+      "conclusion": "For each permitted base and each permitted argument, the consequent asks for a natural exponent producing stable-set membership.",
+      "definitions": "The paper’s positive multiples ℓℤ⁺ are represented by natural n satisfying both strict positivity and natural divisibility by l.",
+      "dependencies": "The restricted integer domains translate to ℕ with ordinary order and divisibility. This translation uses no complexity results.",
+      "hypotheses": "The paper imposes ℓ > 1, n > 0 and n divisible by ℓ. The three Lean antecedents express these conditions with the same strictness.",
+      "nonvacuity": "For every permitted base, n = l satisfies the domain conditions and has the single-leaf representation.",
+      "quantifiers": "The base is universally quantified before the argument. The two implications on the argument apply to each chosen base independently.",
+      "scope_and_credit": "Zhang defines the domain in §1 and narrows the base to ℓ > 1 in §4 Question 3. The TrureTuring claim has the same domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest expression is a single x with value l and one leaf. Every internal node has exactly two children.",
+      "clause": "expression-grammar",
+      "conclusion": "The evaluator and leaf counter record the integer represented and the number of base occurrences in each admissible expression.",
+      "definitions": "The leaf x evaluates to l and counts once. The add and mul nodes evaluate by their respective operations and add the two leaf counts.",
+      "dependencies": "Only natural addition, multiplication and inductive recursion define these functions. Solution.lean compares this grammar to the upstream Expr.",
+      "hypotheses": "Every leaf contains the selected base. The inductive grammar gives finite trees and represents parentheses by the grouping of children.",
+      "nonvacuity": "Repeatedly adding the single leaf builds a finite expression for every positive multiple of the base.",
+      "quantifiers": "An arbitrary representation is a finite expression built from the three constructors. The definition permits all association patterns.",
+      "scope_and_credit": "The expression grammar spells out the operations and parentheses allowed in Zhang’s definition in §1. The team proof uses the equivalent upstream grammar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = l the leaf x attains count one. The convention for complexity of 1 in §2 concerns an auxiliary value outside this target domain.",
+      "clause": "minimum-leaf-count",
+      "conclusion": "The value returned by complexity is the least number of copies of the base needed to evaluate to n under the allowed operations.",
+      "definitions": "Natural sInf on the nonempty set of attainable leaf counts gives its attained minimum, which is the complexity defined on page 2.",
+      "dependencies": "The minimum depends on Expr.leaves and value. Preservation of both by the two expression translations identifies the attainable sets in the two files.",
+      "hypotheses": "Positive multiples have a representation consisting of n divided by l copies joined by addition. This supplies the required nonempty count set.",
+      "nonvacuity": "Given n = l times a positive integer k, a sum of k base leaves witnesses an attainable count. All permitted orbit terms have this form.",
+      "quantifiers": "For each allowed pair l and n the infimum ranges over exactly the counts k for which some expression has k leaves and value n.",
+      "scope_and_credit": "Zhang gives the minimum-copy definition in §1. The upstream declaration uses the same natural minimum for its public claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 0 the equality reduces to complexity of n equal to itself. The same predicate also requires all positive exponents.",
+      "clause": "stable-set",
+      "conclusion": "The displayed equality characterizes membership together with the positive-multiple conditions. The increment is m and the baseline is the complexity of n.",
+      "definitions": "The set comprehension requires positivity, divisibility by l and complexity of l ^ m * n equal to m plus complexity of n.",
+      "dependencies": "The definition depends only on the frozen complexity function, natural powers and multiplication. The upstream set A makes the same comparisons.",
+      "hypotheses": "The definition retains n > 0 and l dividing n as membership conditions. Multiplication by a power of the positive base also keeps each term in that domain.",
+      "nonvacuity": "The comparison at every m uses well-defined minima since both the initial value and the multiplied value are positive multiples and admit expressions.",
+      "quantifiers": "For a fixed base and candidate member the equality ranges over every natural m. This is the entire range of integers m at least zero.",
+      "scope_and_credit": "The definition of Aℓ is Zhang’s in Question 3. The adjacent request for a general description of that set is a separate paper question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m₀ = 0 the candidate member is n. At m = 0 the membership equality tests its own baseline.",
+      "clause": "nonnegative-exponents",
+      "conclusion": "The existential exponent first determines a candidate member. The universal exponent then tests every further multiplication in that member’s orbit.",
+      "definitions": "Natural exponentiation matches the nonnegative integer exponents in the paper and uses the multiplicative identity at exponent zero.",
+      "dependencies": "The exponent interpretation uses natural powers in stableSet and wishpool_target_prop. Positivity and divisibility carry through each shift.",
+      "hypotheses": "The only restrictions on the exponents are membership in ℕ. The starting exponent can depend on both the base and the positive multiple.",
+      "nonvacuity": "Zero and every positive integer are in both exponent domains. All resulting orbit expressions remain representable positive multiples.",
+      "quantifiers": "The universal exponent m in membership and the existential exponent m₀ in the final question are independent natural-number binders.",
+      "scope_and_credit": "Question 3 supplies both zero-inclusive ranges. The upstream claim supplies the existential conclusion with the same membership test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An initially stable number can enter at exponent zero. The paper’s example at n = 54 illustrates that a shift can matter for membership.",
+      "clause": "eventual-membership",
+      "conclusion": "The proposition asserts eventual membership in the same direction as the yes-answer to the paper question. The solution declares a proof of this proposition.",
+      "definitions": "The product l ^ m₀ * n is the element tested against ZhangLComplexity.stableSet l, using the target’s own value and complexity definitions.",
+      "dependencies": "The target only depends on its local definitions and Mathlib. The proof cites TrureTuring result after identifying both complexity functions.",
+      "hypotheses": "Exactly the base bound, positivity and divisibility precede the existential conclusion. The hypotheses allow composite bases and arbitrarily large multiples.",
+      "nonvacuity": "There are permitted inputs for every base, and the paper provides the concrete entering term 216 for the orbit of 54 at base two.",
+      "quantifiers": "The order is for every base, for every allowed argument, there exists a natural m₀, with a universal m inside membership after the shift.",
+      "scope_and_credit": "Zhang posed this existence subquestion in 2024. The fixed TrureTuring result proves it. Describing the full set and bounding the first entry are wider scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aef3834a2bb3e73649e2e33ed528736fe823e96e6de50529c625270a9da9c7a8",
+  "repository": "lean4human/L4H-20261210-011446-32E7-ZhangLComplexityEventualStability",
+  "reviewer_operation": "site-review-CtZf9din5WfUoORGv0_l-A6jFv0XxBS_fe_QA1ETEoQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Zhang defines complexity on positive multiples in §1, page 2. Question 3 on page 10 uses that definition with ℓ > 1, defines Aℓ by the equality for every nonnegative exponent, then asks whether each positive multiple has a nonnegative shift into Aℓ. The six clauses cover the domain, allowed expressions, least count, stable-set membership, both exponent ranges and the existential proposition. The preceding question about describing Aℓ has its own scope. The example in the parenthesis is an instance of the existence question.",
+  "source_digest": "2fbd34d7e8fcc7006c44c09bf1fad06bb4c1eeaa172c37cebb4962e8bfb23918",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "进入 $A_\\ell$ 后，沿轨道每乘一次 $\\ell$，$\\ell$-复杂度都恰好增加一。"
         }
       },
+      "review": {
+        "boundary_cases": "The base two and input n = l are allowed. Both exponents contain zero. Each shift of a positive multiple stays a positive multiple.",
+        "correspondence": {
+          "conclusion": "For each permitted base and initial argument there exists a nonnegative integer exponent whose shifted value belongs to the stable set.",
+          "correspondence": "Unfolding the final Lean definition gives the same base and argument quantifiers, the same existential shift and the same post-shift membership predicate.",
+          "definitions": "A finite binary tree gives the allowed expression. Natural evaluation and leaf count determine the attained minimum. The stable set is the set of positive multiples satisfying the growth equality for all natural exponents.",
+          "hypotheses": "The base is any integer greater than one, and the initial argument is any strictly positive multiple of that base.",
+          "reviewer": "site-review-CtZf9din5WfUoORGv0_l-A6jFv0XxBS_fe_QA1ETEoQ",
+          "scope": "The scope is eventual entry into Aℓ for all the allowed orbits. The more general description of Aℓ is the preceding sentence of Question 3.",
+          "source_statement": "The source is the second interrogative sentence of Question 3 on page 10, read with the definition on page 2 and the adjacent set definition."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own expression evaluator, leaf count, minimum and stable set. The team theorem is cited for the separate proof.",
+        "domains": "Base and argument are natural representations of restricted positive integers. Both exponent variables range over all natural numbers.",
+        "evidence": {
+          "audit_sha256": "e99bda908c21e21445fa986def5f143c83271bbbb1325516e6accebd019c1e85",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aef3834a2bb3e73649e2e33ed528736fe823e96e6de50529c625270a9da9c7a8"
+        },
+        "nonvacuity": "Each allowed base is itself an allowed argument. Every positive multiple has an attainable leaf count from a sum of base leaves.",
+        "preparer": "site-publication-93bac7b2ab1a6992da32c2a3989b315ca30f78dc",
+        "reviewer": "site-review-CtZf9din5WfUoORGv0_l-A6jFv0XxBS_fe_QA1ETEoQ",
+        "source_sha256": "2fbd34d7e8fcc7006c44c09bf1fad06bb4c1eeaa172c37cebb4962e8bfb23918",
+        "target_digest": "1f531e87d4138b8aa149e6325b185d7f889578a1993ff87a9ec92ed5749e4a42"
+      },
       "source": {
         "authors": [
           "Pengcheng Zhang"
@@ -34,7 +58,7 @@
         "revision": "93bac7b2ab1a6992da32c2a3989b315ca30f78dc",
         "sha256": "2fbd34d7e8fcc7006c44c09bf1fad06bb4c1eeaa172c37cebb4962e8bfb23918"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1f531e87d4138b8aa149e6325b185d7f889578a1993ff87a9ec92ed5749e4a42"
     }
   }

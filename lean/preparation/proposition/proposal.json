@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $\\ell>1$. For a positive multiple $n$ of $\\ell$",
+      "id": "base-and-domain",
+      "lean_fragment": "∀ l : ℕ, 1 < l → ∀ n : ℕ, 0 < n → l ∣ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The expressions are finite, with a copy of $\\ell$ at each leaf and addition or multiplication at each internal node.",
+      "id": "expression-grammar",
+      "lean_fragment": "inductive ZhangLComplexity.Expr where\n  | x\n  | add (left right : ZhangLComplexity.Expr)\n  | mul (left right : ZhangLComplexity.Expr)\n\ndef ZhangLComplexity.Expr.leaves : ZhangLComplexity.Expr → ℕ\n  | .x => 1\n  | .add left right => leaves left + leaves right\n  | .mul left right => leaves left + leaves right\n\ndef ZhangLComplexity.value (l : ℕ) : ZhangLComplexity.Expr → ℕ\n  | .x => l\n  | .add left right => value l left + value l right\n  | .mul left right => value l left * value l right",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the $\\ell$-complexity $\\lVert n\\rVert_\\ell$ is the least number of copies of $\\ell$ needed to express $n$ using only addition, multiplication, and parentheses.",
+      "id": "minimum-leaf-count",
+      "lean_fragment": "noncomputable def ZhangLComplexity.complexity (l n : ℕ) : ℕ :=\n  sInf {k | ∃ e : ZhangLComplexity.Expr, e.leaves = k ∧ ZhangLComplexity.value l e = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_\\ell=\\{n\\in\\ell\\mathbb Z_{>0}\\mid \\lVert\\ell^m n\\rVert_\\ell=m+\\lVert n\\rVert_\\ell\\ \\text{for every integer } m\\ge 0\\}.\n$$",
+      "id": "stable-set",
+      "lean_fragment": "def ZhangLComplexity.stableSet (l : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ l ∣ n ∧ ∀ m : ℕ,\n    ZhangLComplexity.complexity l (l ^ m * n) = m + ZhangLComplexity.complexity l n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both exponents range over the nonnegative integers, including zero.",
+      "id": "nonnegative-exponents",
+      "lean_fragment": "def ZhangLComplexity.stableSet (l : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ l ∣ n ∧ ∀ m : ℕ,\n    ZhangLComplexity.complexity l (l ^ m * n) = m + ZhangLComplexity.complexity l n}\n\ndef wishpool_target_prop : Prop :=\n  ∀ l : ℕ, 1 < l → ∀ n : ℕ, 0 < n → l ∣ n →\n    ∃ m₀ : ℕ, l ^ m₀ * n ∈ ZhangLComplexity.stableSet l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $\\ell>1$ and every $n\\in\\ell\\mathbb Z_{>0}$, does there exist an integer $m_0\\ge 0$ such that $\\ell^{m_0}n\\in A_\\ell$?",
+      "id": "eventual-membership",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ l : ℕ, 1 < l → ∀ n : ℕ, 0 < n → l ∣ n →\n    ∃ m₀ : ℕ, l ^ m₀ * n ∈ ZhangLComplexity.stableSet l",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-93bac7b2ab1a6992da32c2a3989b315ca30f78dc",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether every positive-multiple orbit reaches a point from which complexity increases by exactly one at each step.",
+      "credit": "Pengcheng Zhang introduced ℓ-complexity and posed this existence question in 2024. The fixed TrureTuring result proves the proposition.",
+      "motivation": "Multiplying repeatedly by the base gives an orbit along which the complexity can be compared at successive steps.",
+      "statement": "Fix an integer $\\ell>1$. For a positive multiple $n$ of $\\ell$, the $\\ell$-complexity $\\lVert n\\rVert_\\ell$ is the least number of copies of $\\ell$ needed to express $n$ using only addition, multiplication, and parentheses. Define\n$$\nA_\\ell=\\{n\\in\\ell\\mathbb Z_{>0}\\mid \\lVert\\ell^m n\\rVert_\\ell=m+\\lVert n\\rVert_\\ell\\ \\text{for every integer } m\\ge 0\\}.\n$$\nFor every integer $\\ell>1$ and every $n\\in\\ell\\mathbb Z_{>0}$, does there exist an integer $m_0\\ge 0$ such that $\\ell^{m_0}n\\in A_\\ell$?",
+      "title": "Zhang’s Question 3 on eventual ℓ-complexity stability"
+    },
+    "zh": {
+      "contribution": "命题询问每个正倍数是否都能到达某一项，从该项起每乘一次底数，复杂度都恰好增加一。",
+      "credit": "Pengcheng Zhang 于 2024 年定义了 ℓ-复杂度并提出这一存在性子问。固定版本的 TrureTuring 声明给出了证明。",
+      "motivation": "反复乘同一个底数得到一条轨道，可以沿着轨道比较每一步的复杂度。",
+      "statement": "设 $\\ell>1$ 为整数。对任意 $\\ell$ 的正倍数 $n$，其 $\\ell$-复杂度 $\\lVert n\\rVert_\\ell$ 是只用加法、乘法和括号表示 $n$ 所需的 $\\ell$ 的最少个数。定义\n$$\nA_\\ell=\\{n\\in\\ell\\mathbb Z_{>0}\\mid \\text{对每个整数 } m\\ge 0,\\ \\lVert\\ell^m n\\rVert_\\ell=m+\\lVert n\\rVert_\\ell\\}.\n$$\n对每个整数 $\\ell>1$ 以及每个 $n\\in\\ell\\mathbb Z_{>0}$，是否都存在整数 $m_0\\ge 0$，使得 $\\ell^{m_0}n\\in A_\\ell$？",
+      "title": "Zhang 第 3 问的 ℓ-复杂度最终稳定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-011446-32E7-ZhangLComplexityEventualStability",
+  "review_scope": {
+    "boundary_cases": "The base two and input n = l are allowed. Both exponents contain zero. Each shift of a positive multiple stays a positive multiple.",
+    "correspondence": {
+      "conclusion": "For each permitted base and initial argument there exists a nonnegative integer exponent whose shifted value belongs to the stable set.",
+      "correspondence": "Unfolding the final Lean definition gives the same base and argument quantifiers, the same existential shift and the same post-shift membership predicate.",
+      "definitions": "A finite binary tree gives the allowed expression. Natural evaluation and leaf count determine the attained minimum. The stable set is the set of positive multiples satisfying the growth equality for all natural exponents.",
+      "hypotheses": "The base is any integer greater than one, and the initial argument is any strictly positive multiple of that base.",
+      "reviewer": "site-review-CtZf9din5WfUoORGv0_l-A6jFv0XxBS_fe_QA1ETEoQ",
+      "scope": "The scope is eventual entry into Aℓ for all the allowed orbits. The more general description of Aℓ is the preceding sentence of Question 3.",
+      "source_statement": "The source is the second interrogative sentence of Question 3 on page 10, read with the definition on page 2 and the adjacent set definition."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own expression evaluator, leaf count, minimum and stable set. The team theorem is cited for the separate proof.",
+    "domains": "Base and argument are natural representations of restricted positive integers. Both exponent variables range over all natural numbers.",
+    "nonvacuity": "Each allowed base is itself an allowed argument. Every positive multiple has an attainable leaf count from a sum of base leaves.",
+    "preparer": "site-publication-93bac7b2ab1a6992da32c2a3989b315ca30f78dc",
+    "reviewer": "site-review-CtZf9din5WfUoORGv0_l-A6jFv0XxBS_fe_QA1ETEoQ",
+    "source_sha256": "2fbd34d7e8fcc7006c44c09bf1fad06bb4c1eeaa172c37cebb4962e8bfb23918",
+    "target_digest": "1f531e87d4138b8aa149e6325b185d7f889578a1993ff87a9ec92ed5749e4a42"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pengcheng Zhang"
+    ],
+    "locator": "§4 “Further Questions,” Question 3, p. 10, the sentence asking whether every positive multiple reaches Aₗ after multiplication by a nonnegative power of ℓ. The definition of Aₗ immediately precedes the question. The definition of ℓ-complexity appears in §1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Pengcheng Zhang defined $\\ell$-complexity and posed the eventual-entry question in Question 3. The fixed TrureTuring Lean declaration proves that every orbit of positive multiples meets $A_\\ell$.",
+    "revision": "93bac7b2ab1a6992da32c2a3989b315ca30f78dc",
+    "sha256": "2fbd34d7e8fcc7006c44c09bf1fad06bb4c1eeaa172c37cebb4962e8bfb23918"
+  },
+  "source_digest": "2fbd34d7e8fcc7006c44c09bf1fad06bb4c1eeaa172c37cebb4962e8bfb23918",
+  "sources": {
+    "README.md": {
+      "sha256": "2fbd34d7e8fcc7006c44c09bf1fad06bb4c1eeaa172c37cebb4962e8bfb23918"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- An expression with one copy of the base at each leaf. -/\ninductive ZhangLComplexity.Expr where\n  | x\n  | add (left right : ZhangLComplexity.Expr)\n  | mul (left right : ZhangLComplexity.Expr)\n\ndef ZhangLComplexity.Expr.leaves : ZhangLComplexity.Expr → ℕ\n  | .x => 1\n  | .add left right => leaves left + leaves right\n  | .mul left right => leaves left + leaves right\n\ndef ZhangLComplexity.value (l : ℕ) : ZhangLComplexity.Expr → ℕ\n  | .x => l\n  | .add left right => value l left + value l right\n  | .mul left right => value l left * value l right\n\n/-- The least number of copies needed to express a positive multiple of the base. -/\nnoncomputable def ZhangLComplexity.complexity (l n : ℕ) : ℕ :=\n  sInf {k | ∃ e : ZhangLComplexity.Expr, e.leaves = k ∧ ZhangLComplexity.value l e = n}\n\n/-- The positive multiples whose complexity increases by one at each multiplication by the base. -/\ndef ZhangLComplexity.stableSet (l : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ l ∣ n ∧ ∀ m : ℕ,\n    ZhangLComplexity.complexity l (l ^ m * n) = m + ZhangLComplexity.complexity l n}\n\ndef wishpool_target_prop : Prop :=\n  ∀ l : ℕ, 1 < l → ∀ n : ℕ, 0 < n → l ∣ n →\n    ∃ m₀ : ℕ, l ^ m₀ * n ∈ ZhangLComplexity.stableSet l\n",
+    "state": "preparing",
+    "target_digest": "1f531e87d4138b8aa149e6325b185d7f889578a1993ff87a9ec92ed5749e4a42"
+  },
+  "target_id": "proposition"
+}
