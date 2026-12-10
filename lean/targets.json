@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-011446-32E7-ZhangLComplexityEventualStability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $\\ell>1$. For a positive multiple $n$ of $\\ell$, the $\\ell$-complexity $\\lVert n\\rVert_\\ell$ is the least number of copies of $\\ell$ needed to express $n$ using only addition, multiplication, and parentheses. Define\n$$\nA_\\ell=\\{n\\in\\ell\\mathbb Z_{>0}\\mid \\lVert\\ell^m n\\rVert_\\ell=m+\\lVert n\\rVert_\\ell\\ \\text{for every integer } m\\ge 0\\}.\n$$\nFor every integer $\\ell>1$ and every $n\\in\\ell\\mathbb Z_{>0}$, does there exist an integer $m_0\\ge 0$ such that $\\ell^{m_0}n\\in A_\\ell$?",
+          "title": "Zhang’s Question 3 on eventual ℓ-complexity stability",
+          "value": "Eventual entry into $A_\\ell$ means that along each orbit the $\\ell$-complexity eventually increases by exactly one at every step."
+        },
+        "zh": {
+          "statement": "设 $\\ell>1$ 为整数。对任意 $\\ell$ 的正倍数 $n$，其 $\\ell$-复杂度 $\\lVert n\\rVert_\\ell$ 是只用加法、乘法和括号表示 $n$ 所需的 $\\ell$ 的最少个数。定义\n$$\nA_\\ell=\\{n\\in\\ell\\mathbb Z_{>0}\\mid \\text{对每个整数 } m\\ge 0,\\ \\lVert\\ell^m n\\rVert_\\ell=m+\\lVert n\\rVert_\\ell\\}.\n$$\n对每个整数 $\\ell>1$ 以及每个 $n\\in\\ell\\mathbb Z_{>0}$，是否都存在整数 $m_0\\ge 0$，使得 $\\ell^{m_0}n\\in A_\\ell$？",
+          "title": "Zhang 第 3 问的 ℓ-复杂度最终稳定性",
+          "value": "进入 $A_\\ell$ 后，沿轨道每乘一次 $\\ell$，$\\ell$-复杂度都恰好增加一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pengcheng Zhang"
+        ],
+        "locator": "§4 “Further Questions,” Question 3, p. 10, the sentence asking whether every positive multiple reaches Aₗ after multiplication by a nonnegative power of ℓ. The definition of Aₗ immediately precedes the question. The definition of ℓ-complexity appears in §1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Pengcheng Zhang defined $\\ell$-complexity and posed the eventual-entry question in Question 3. The fixed TrureTuring Lean declaration proves that every orbit of positive multiples meets $A_\\ell$.",
+        "revision": "93bac7b2ab1a6992da32c2a3989b315ca30f78dc",
+        "sha256": "2fbd34d7e8fcc7006c44c09bf1fad06bb4c1eeaa172c37cebb4962e8bfb23918"
+      },
+      "state": "preparing",
+      "target_digest": "1f531e87d4138b8aa149e6325b185d7f889578a1993ff87a9ec92ed5749e4a42"
+    }
+  }
 }
